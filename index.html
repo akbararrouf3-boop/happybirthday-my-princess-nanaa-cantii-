@@ -1,0 +1,697 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>happy birthday, babbyyy ♡</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;600;700&family=Caveat:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&family=DM+Serif+Display&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --dark: #3d1024;
+  --burgundy: #721c40;
+  --wine: #a34265;
+  --pink: #d88ca5;
+  --cream: #fff3e9;
+  --text: #58283b;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 20% 20%, #8c3154 0%, transparent 45%),
+    radial-gradient(ellipse at 80% 80%, #70203f 0%, transparent 45%),
+    linear-gradient(135deg, #3d1024, #721c40, #a34265);
+  background-attachment: fixed;
+  font-family: 'Poppins', sans-serif;
+  color: var(--cream);
+  overflow-x: hidden;
+}
+
+button {
+  font-family: 'Poppins', sans-serif;
+  cursor: pointer;
+}
+
+.hearts {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.heart {
+  position: absolute;
+  bottom: -40px;
+  color: #f1c0cf;
+  opacity: .35;
+  animation: floatUp linear infinite;
+}
+
+@keyframes floatUp {
+  from {
+    transform: translateY(0) rotate(0);
+    opacity: 0;
+  }
+  15% { opacity: .4; }
+  to {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.container {
+  min-height: 100vh;
+  width: 100%;
+  padding: 25px 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 1;
+}
+
+.page {
+  display: none;
+  width: 100%;
+  max-width: 650px;
+  min-height: 430px;
+  padding: 38px 30px;
+  background: var(--cream);
+  color: var(--text);
+  border-radius: 22px;
+  border: 1px solid rgba(255,255,255,.4);
+  box-shadow: 0 20px 60px rgba(20,0,10,.35);
+  text-align: center;
+  position: relative;
+  animation: pageIn .65s ease;
+}
+
+.page.active {
+  display: block;
+}
+
+@keyframes pageIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.top-label {
+  font-size: 10px;
+  letter-spacing: 4px;
+  color: #a45b75;
+  margin-bottom: 18px;
+}
+
+h1, h2 {
+  font-family: 'Dancing Script', cursive;
+  font-style: italic;
+  font-weight: 700;
+  color: var(--burgundy);
+}
+
+h1 {
+  font-size: clamp(48px, 10vw, 72px);
+  line-height: 1.15;
+}
+
+h2 {
+  font-size: clamp(40px, 8vw, 55px);
+  margin-bottom: 12px;
+}
+
+.script {
+  font-family: 'Dancing Script', cursive;
+  font-size: 30px;
+  font-style: italic;
+  font-weight: 600;
+  color: #a34265;
+  margin: 12px 0 20px;
+}
+
+p {
+  font-size: 12px;
+  line-height: 2.1;
+  color: #684052;
+}
+
+.big-heart {
+  font-size: 55px;
+  margin: 20px 0;
+  color: #a34265;
+  animation: heartbeat 1.6s infinite;
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.13); }
+}
+
+.line {
+  width: 65px;
+  height: 1px;
+  background: #c77b95;
+  margin: 20px auto;
+}
+
+.message-box {
+  background: #f8e7e8;
+  border: 1px solid #edcbd3;
+  border-radius: 14px;
+  padding: 22px;
+  margin: 20px 0;
+  text-align: left;
+  min-height: 110px;
+}
+
+.message-box p,
+.secret p,
+.diary-entry p {
+  font-family: 'Dancing Script', cursive;
+  font-style: italic;
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.7;
+  letter-spacing: .2px;
+  white-space: pre-line;
+}
+
+.typing {
+  min-height: 65px;
+}
+
+.cursor::after {
+  content: "|";
+  display: inline-block;
+  color: #a34265;
+  animation: blink .7s infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+.btn {
+  background: var(--burgundy);
+  color: var(--cream);
+  border: 1px solid #8b3b58;
+  border-radius: 30px;
+  padding: 12px 25px;
+  margin: 12px 5px 0;
+  font-size: 11px;
+  letter-spacing: 1px;
+  transition: .3s;
+}
+
+.btn:hover {
+  background: #9b4565;
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px #721c4030;
+}
+
+.btn.light {
+  background: #e8c2cc;
+  color: #58283b;
+  border-color: #e8c2cc;
+}
+
+.page-number {
+  margin-top: 25px;
+  font-size: 9px;
+  letter-spacing: 3px;
+  color: #b17a8b;
+}
+
+.envelope {
+  font-size: 75px;
+  margin: 25px 0;
+  cursor: pointer;
+  display: inline-block;
+  transition: .3s;
+}
+
+.envelope:hover {
+  transform: scale(1.12) rotate(-5deg);
+}
+
+.secret {
+  display: none;
+  background: #f8e7e8;
+  border-radius: 14px;
+  padding: 20px;
+  text-align: left;
+  margin: 15px 0;
+}
+
+.secret.show {
+  display: block;
+  animation: pageIn .5s ease;
+}
+
+.reason-list {
+  display: grid;
+  gap: 10px;
+  text-align: left;
+  margin: 20px 0;
+}
+
+.reason {
+  background: #f8e7e8;
+  border-left: 3px solid #a34265;
+  border-radius: 8px;
+  padding: 12px 15px;
+  font-family: 'Dancing Script', cursive;
+  font-style: italic;
+  font-size: 23px;
+  line-height: 1.5;
+  color: #684052;
+  animation: pageIn .4s ease;
+}
+
+.diary-entry {
+  background: #f8e7e8;
+  padding: 15px 18px;
+  border-radius: 12px;
+  margin: 12px 0;
+  text-align: left;
+}
+
+.diary-entry summary {
+  font-family: 'Dancing Script', cursive;
+  font-style: italic;
+  font-weight: 600;
+  color: var(--burgundy);
+  font-size: 27px;
+  cursor: pointer;
+}
+
+.diary-entry p {
+  margin-top: 10px;
+}
+
+.cake {
+  font-size: 85px;
+  margin: 20px 0;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.cake:hover {
+  transform: scale(1.1);
+}
+
+.wish-text {
+  font-family: 'Dancing Script', cursive;
+  font-style: italic;
+  color: #a34265;
+  font-size: 30px;
+  margin: 15px 0;
+}
+
+.signature {
+  font-family: 'Dancing Script', cursive;
+  font-style: italic;
+  color: var(--burgundy);
+  font-size: 40px;
+  font-weight: 700;
+  margin-top: 20px;
+  transform: rotate(-4deg);
+}
+
+.confetti {
+  position: fixed;
+  top: -20px;
+  z-index: 10;
+  pointer-events: none;
+  animation: fall 3s linear forwards;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(700deg);
+    opacity: 0;
+  }
+}
+
+@media(max-width: 480px) {
+  .page {
+    padding: 30px 20px;
+    min-height: 400px;
+  }
+
+  p {
+    font-size: 11px;
+  }
+
+  .message-box p,
+  .secret p,
+  .diary-entry p {
+    font-size: 22px;
+  }
+
+  .reason {
+    font-size: 21px;
+  }
+
+  .btn {
+    padding: 11px 19px;
+    font-size: 10px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="hearts" id="hearts"></div>
+
+<main class="container">
+
+<section class="page active" id="page1">
+  <div class="top-label">a little surprise for someone special</div>
+  <div class="big-heart">♡</div>
+  <h1>happy birthday,<br>babbyyy</h1>
+  <div class="script">a special day for my favorite person</div>
+  <div class="line"></div>
+  <p class="typing" data-text="ada sesuatu yang sudah abuyyy siapkan untuk seseorang yang begitu berarti. semoga setiap halaman kecil ini bisa menjadi hadiah sederhana untuk sayanggg."></p>
+  <button class="btn" onclick="nextPage()">open your surprise ♡</button>
+  <div class="page-number">01 / 09</div>
+</section>
+
+<section class="page" id="page2">
+  <div class="top-label">today is your special day</div>
+  <h2>eighteen years old</h2>
+  <div class="big-heart">🎂</div>
+  <div class="script">a new chapter begins</div>
+  <div class="message-box">
+    <p class="typing" data-text="selamat ulang tahun yang ke-18, sayanggg.&#10;&#10;hari ini adalah hari yang spesial karena seseorang yang begitu berharga sedang bertambah usia.&#10;&#10;semoga usia yang baru ini membawa banyak kebahagiaan, pengalaman indah, dan kesempatan untuk meraih semua impian babbyyy.&#10;&#10;teruslah menjadi pribadi yang penuh kebaikan. abuyyy berharap banyak hal indah akan datang dalam kehidupan sayanggg.&#10;&#10;happy birthday, babbyyy! ♡"></p>
+  </div>
+  <button class="btn" onclick="nextPage()">next ♡</button>
+  <div class="page-number">02 / 09</div>
+</section>
+
+<section class="page" id="page3">
+  <div class="top-label">a little something from abuyyy</div>
+  <h2>little message</h2>
+  <div class="script">words from the heart</div>
+  <div class="message-box">
+    <p class="typing" data-text="sayanggg, terima kasih sudah hadir dan menjadi bagian dari hari-hari abuyyy.&#10;&#10;abuyyy mungkin belum selalu sempurna dalam menunjukkan rasa sayang. masih banyak hal yang perlu dipelajari dan diperbaiki.&#10;&#10;tapi abuyyy ingin terus belajar menjadi pribadi yang lebih baik. semoga kita bisa saling memahami, saling mendukung, dan menjaga cerita ini dengan baik.&#10;&#10;you are someone special to abuyyy. ♡"></p>
+  </div>
+  <button class="btn" onclick="nextPage()">continue ♡</button>
+  <div class="page-number">03 / 09</div>
+</section>
+
+<section class="page" id="page4">
+  <div class="top-label">a prayer from the heart</div>
+  <h2>my little prayer</h2>
+  <div class="big-heart">♡</div>
+  <div class="message-box">
+    <p class="typing" data-text="ya allah, abuyyy berdoa semoga sayanggg selalu diberikan kesehatan, kebahagiaan, dan kelancaran dalam setiap urusannya.&#10;&#10;semoga babbyyy selalu dikelilingi hal-hal baik, diberikan kekuatan dalam menghadapi setiap kesulitan, serta dimudahkan dalam meraih cita-cita dan impiannya.&#10;&#10;jauhkanlah sayanggg dari segala hal buruk dan berikanlah ketenangan dalam setiap langkahnya.&#10;&#10;semoga hari-hari babbyyy selalu dipenuhi keberkahan dan kebahagiaan. aamiin. ♡"></p>
+  </div>
+  <button class="btn" onclick="nextPage()">next page ♡</button>
+  <div class="page-number">04 / 09</div>
+</section>
+
+<section class="page" id="page5">
+  <div class="top-label">psst... something special</div>
+  <h2>secret letter</h2>
+  <div class="script">a letter just for babbyyy</div>
+  <p>ada surat kecil yang ingin abuyyy sampaikan...</p>
+  <div class="envelope" onclick="openLetter()">💌</div>
+  <p>tap the envelope to open</p>
+
+  <div class="secret" id="secretLetter">
+    <p class="typing" data-text="untuk sayanggg,&#10;&#10;mungkin abuyyy bukan seseorang yang selalu bisa mengungkapkan semuanya dengan sempurna. terkadang ada sikap dan perkataan abuyyy yang kurang tepat.&#10;&#10;tapi satu hal yang ingin abuyyy sampaikan, kehadiran babbyyy adalah sesuatu yang sangat berharga.&#10;&#10;terima kasih sudah menjadi bagian dari cerita indah abuyyy.&#10;&#10;with love,&#10;abuyyy ♡"></p>
+  </div>
+
+  <button class="btn" onclick="nextPage()">continue ♡</button>
+  <div class="page-number">05 / 09</div>
+</section>
+
+<section class="page" id="page6">
+  <div class="top-label">little things i adore</div>
+  <h2>18 reasons</h2>
+  <div class="script">why abuyyy adores babbyyy</div>
+  <p>delapan belas alasan kecil yang membuat sayanggg begitu berarti.</p>
+  <div class="reason-list" id="reasonList"></div>
+  <button class="btn" id="reasonButton" onclick="showReason()">show next reason ♡</button>
+  <button class="btn light" onclick="nextPage()">next page</button>
+  <div class="page-number">06 / 09</div>
+</section>
+
+<section class="page" id="page7">
+  <div class="top-label">memories in little words</div>
+  <h2>little diary</h2>
+  <div class="script">a few pages of our story</div>
+
+  <details class="diary-entry">
+    <summary>the beginning ♡</summary>
+    <p class="typing" data-text="setiap cerita punya awalnya sendiri. dan salah satu hal yang membuat abuyyy bersyukur adalah bisa mengenal sayanggg dan mulai membuat banyak cerita bersama."></p>
+  </details>
+
+  <details class="diary-entry">
+    <summary>little moments</summary>
+    <p class="typing" data-text="hal-hal sederhana terkadang menjadi kenangan yang paling berharga. obrolan kecil, candaan, dan waktu yang dilewati bersama babbyyy."></p>
+  </details>
+
+  <details class="diary-entry">
+    <summary>more memories to come</summary>
+    <p class="typing" data-text="masih banyak cerita indah yang semoga bisa kita tulis bersama. semoga hari-hari berikutnya dipenuhi kebahagiaan dan hal-hal baik."></p>
+  </details>
+
+  <button class="btn" onclick="nextPage()">keep going ♡</button>
+  <div class="page-number">07 / 09</div>
+</section>
+
+<section class="page" id="page8">
+  <div class="top-label">make a wish, birthday girl</div>
+  <h2>make a wish</h2>
+  <div class="script">close your eyes and make a wish</div>
+  <div class="cake" id="cake" onclick="blowCandle()">🎂</div>
+  <p id="wishMessage">tekan kue kecil di atas untuk meniup lilinnya!</p>
+  <div class="wish-text" id="wishText">may all your wishes come true ♡</div>
+  <button class="btn" onclick="nextPage()">one last page ♡</button>
+  <div class="page-number">08 / 09</div>
+</section>
+
+<section class="page" id="page9">
+  <div class="top-label">before this surprise ends</div>
+  <h2>final letter</h2>
+  <div class="big-heart">♡</div>
+  <div class="message-box">
+    <p class="typing" data-text="untuk babbyyy tersayang,&#10;&#10;terima kasih sudah menjadi bagian dari perjalanan abuyyy sampai hari ini.&#10;&#10;di usia yang baru ini, abuyyy berharap sayanggg bisa semakin bahagia, semakin kuat, dan semakin dekat dengan semua impian yang ingin dicapai.&#10;&#10;jangan lupa untuk selalu menghargai diri sendiri, beristirahat saat lelah, dan tetap percaya pada kemampuan yang dimiliki.&#10;&#10;semoga masih banyak ulang tahun, cerita, tawa, dan kenangan indah yang bisa kita rayakan bersama.&#10;&#10;sekali lagi, happy birthday sayanggg.&#10;&#10;abuyyy always wishes the best for babbyyy. ♡"></p>
+  </div>
+  <div class="signature">with love, abuyyy ♡</div>
+  <div class="line"></div>
+  <p>happy birthday once again, babbyyy!</p>
+  <button class="btn" onclick="restart()">read again ♡</button>
+  <div class="page-number">09 / 09</div>
+</section>
+
+</main>
+
+<script>
+const pages = document.querySelectorAll(".page");
+let currentPage = 0;
+let typingTimer = null;
+let reasonIndex = 0;
+
+function typeText(element) {
+  if (!element) return;
+
+  clearTimeout(typingTimer);
+  element.textContent = "";
+  element.classList.add("cursor");
+
+  const text = element.dataset.text
+    .replace(/&#10;/g, "\n")
+    .replace(/\\n/g, "\n");
+
+  let index = 0;
+
+  function write() {
+    if (index < text.length) {
+      element.textContent += text.charAt(index);
+      index++;
+      typingTimer = setTimeout(write, 55);
+    } else {
+      element.classList.remove("cursor");
+    }
+  }
+
+  write();
+}
+
+function animatePage(page) {
+  const texts = page.querySelectorAll(".typing");
+
+  texts.forEach(element => {
+    if (element.offsetParent !== null) {
+      typeText(element);
+    }
+  });
+}
+
+function showPage(index) {
+  clearTimeout(typingTimer);
+
+  pages.forEach(page => page.classList.remove("active"));
+
+  currentPage = index;
+  pages[index].classList.add("active");
+
+  window.scrollTo({ top: 0, behavior: "smooth" });
+
+  setTimeout(() => {
+    animatePage(pages[index]);
+  }, 250);
+}
+
+function nextPage() {
+  if (currentPage < pages.length - 1) {
+    showPage(currentPage + 1);
+  }
+}
+
+function restart() {
+  reasonIndex = 0;
+  document.getElementById("reasonList").innerHTML = "";
+  document.getElementById("reasonButton").style.display = "inline-block";
+  document.getElementById("secretLetter").classList.remove("show");
+
+  document.getElementById("wishMessage").textContent =
+    "tekan kue kecil di atas untuk meniup lilinnya!";
+
+  document.getElementById("wishText").textContent =
+    "may all your wishes come true ♡";
+
+  showPage(0);
+}
+
+function openLetter() {
+  const letter = document.getElementById("secretLetter");
+  letter.classList.toggle("show");
+
+  if (letter.classList.contains("show")) {
+    const text = letter.querySelector(".typing");
+    typeText(text);
+  }
+}
+
+const reasons = [
+  "karena sayanggg punya cara tersendiri untuk membuat hari-hari terasa lebih berwarna.",
+  "karena senyum babbyyy selalu menjadi hal yang menyenangkan.",
+  "karena abuyyy suka setiap obrolan kecil bersama sayanggg.",
+  "karena babbyyy punya tempat spesial dalam cerita abuyyy.",
+  "karena kehadiran sayanggg membawa banyak kebahagiaan.",
+  "karena abuyyy suka mendengar cerita-cerita babbyyy.",
+  "karena sayanggg adalah seseorang yang berharga.",
+  "karena setiap momen sederhana bersama babbyyy terasa berarti.",
+  "karena abuyyy bisa belajar banyak hal dari sayanggg.",
+  "karena babbyyy punya keunikan tersendiri.",
+  "karena abuyyy suka cara sayanggg menjadi diri sendiri.",
+  "karena banyak kenangan indah yang tercipta bersama babbyyy.",
+  "karena sayanggg membuat banyak hal terasa lebih istimewa.",
+  "karena abuyyy ingin selalu mendukung impian babbyyy.",
+  "karena babbyyy pantas mendapatkan banyak hal baik.",
+  "karena setiap cerita bersama sayanggg punya maknanya sendiri.",
+  "karena abuyyy bersyukur bisa mengenal babbyyy.",
+  "dan karena ada begitu banyak alasan lain yang tidak cukup ditulis dalam satu halaman."
+];
+
+function showReason() {
+  if (reasonIndex >= reasons.length) return;
+
+  const list = document.getElementById("reasonList");
+  const item = document.createElement("div");
+
+  item.className = "reason";
+  item.textContent = (reasonIndex + 1) + ". " + reasons[reasonIndex];
+
+  list.appendChild(item);
+  reasonIndex++;
+
+  item.scrollIntoView({ behavior: "smooth", block: "nearest" });
+
+  if (reasonIndex === reasons.length) {
+    document.getElementById("reasonButton").style.display = "none";
+  }
+}
+
+function blowCandle() {
+  document.getElementById("wishMessage").textContent =
+    "yeayyy! semoga semua harapan sayanggg bisa terwujud!";
+
+  document.getElementById("wishText").textContent =
+    "you deserve all the happiness in the world ♡";
+
+  createConfetti();
+}
+
+function createConfetti() {
+  const symbols = ["♡", "♥", "✦", "✧", "⋆"];
+
+  for (let i = 0; i < 35; i++) {
+    const piece = document.createElement("div");
+
+    piece.className = "confetti";
+    piece.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+    piece.style.left = Math.random() * 100 + "vw";
+    piece.style.fontSize = (12 + Math.random() * 15) + "px";
+    piece.style.color = "#e9a8b8";
+    piece.style.animationDuration = (2 + Math.random() * 2) + "s";
+
+    document.body.appendChild(piece);
+    setTimeout(() => piece.remove(), 4000);
+  }
+}
+
+function createHearts() {
+  const container = document.getElementById("hearts");
+
+  for (let i = 0; i < 22; i++) {
+    const heart = document.createElement("div");
+
+    heart.className = "heart";
+    heart.textContent = "♡";
+    heart.style.left = Math.random() * 100 + "%";
+    heart.style.fontSize = (12 + Math.random() * 22) + "px";
+    heart.style.animationDuration = (9 + Math.random() * 12) + "s";
+    heart.style.animationDelay = Math.random() * 10 + "s";
+
+    container.appendChild(heart);
+  }
+}
+
+createHearts();
+animatePage(pages[0]);
+
+// diary mengetik saat bagian dibuka
+document.querySelectorAll(".diary-entry").forEach(entry => {
+  entry.addEventListener("toggle", () => {
+    if (entry.open) {
+      const text = entry.querySelector(".typing");
+      if (text) typeText(text);
+    }
+  });
+});
+</script>
+
+</body>
+  </html>
+  
